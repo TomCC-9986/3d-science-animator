@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>燕尾榫怎么卡住的？｜汤姆CC · 3D 科普 Skill</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17342d;background:#f7f6ef;font:16px/1.55 "PingFang SC","Microsoft YaHei",sans-serif}main{width:min(960px,94vw,133vh);margin:2.5vh auto}header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:8px}header{font-size:13px;letter-spacing:1.2px;color:#466259}header b{color:#145444}nav{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}h1{font-size:clamp(20px,3.7vw,32px);line-height:1.32;letter-spacing:-.6px;margin:10px 0 2px}
+button{border:1px solid #c7cebe;background:#f7f6ef;color:#143931;font:inherit;font-weight:550;border-radius:7px;cursor:pointer;padding:7px 15px}button[aria-pressed=true]{color:white;background:#174e41;border-color:#174e41}button:focus-visible{outline:2px solid #b85420}nav button{flex:1;white-space:nowrap;padding:6px}nav em{color:#ae4b21;font:600 12px Arial;padding-right:7px}nav button[aria-pressed=true] em{color:#ffd7ac}#label{font-size:13px;color:#4d6962;margin-left:auto}
+figure{aspect-ratio:16/9;background:#222d2b;margin:0;position:relative;border-radius:10px;overflow:hidden;cursor:pointer}img{display:block;width:100%;height:100%;object-fit:contain}figcaption{position:absolute;bottom:13px;left:14px;color:#fff;background:#122321d9;padding:6px 12px;border-radius:6px;font-size:15px}#choices{display:flex;gap:7px;flex-wrap:wrap}.line{margin-top:12px}p{margin:10px 0 14px;color:#26423d;min-height:2.8em}footer{font-size:13px;color:#64746e;border-top:1px solid #c9d4cd;padding-top:12px}a{color:#135846;text-underline-offset:3px}a:hover{color:#b85320}footer span:last-child{text-align:right}summary{color:#1d6356;cursor:pointer}details{font-size:14px;padding:12px 0}
+@media(max-width:680px){main{margin:17px auto}nav{display:grid;grid-template-columns:1fr 1fr 1fr}nav button,button{font-size:14px;padding:7px 9px}#label{display:none}header{font-size:11px}p{font-size:15px}footer{display:block}footer span{display:block}footer span:last-child{text-align:left;margin-top:7px}figcaption{font-size:12px;bottom:7px;left:7px;padding:4px 8px}}
+</style>
+<main>
+<header><b>3D 科普 Skill　/　汤姆CC</b><span>BLENDER　·　同帧对照</span></header>
+<h1 id="title"></h1>
+<nav id="tabs" aria-label="对照组"></nav>
+<figure id="stage" title="点图切换下一张"><img id="shot" alt=""><figcaption id="note"></figcaption></figure>
+<div class="line"><div id="choices"></div><span id="label">点图或按 ← → 切换</span></div>
+<p id="story" aria-live="polite"></p>
+<footer><span><a id="full" target="_blank">查看原图</a>　<a id="file">对应的 Blender 工程</a></span><span>数字键 1 至 6 换组，空格键换图</span></footer>
+<details><summary>复现办法与适用范围</summary><p id="how"></p></details>
+</main>
+<script>
+const data=[
+['结构','横着拉，木头到底被哪儿挡住了？',[
+['check0','合拢','出口宽 16 毫米，榫头最宽处 28 毫米。合拢时两个实体只贴合，没有重叠。'],
+['check28','燕尾 · 试移 5 mm','假设把左板向外平移 5 毫米。红色部分是两件木料将要占据的相同空间，说明这一步走不通。'],
+['check16','直槽 · 试移 5 mm','只把末端宽度从 28 改为 16，配套槽也同步变直。再试同样的位移，红色消失。此处只检验几何阻挡。']],
+'打开 01 工程，选控制器，在物体属性的自定义属性中调末端宽度和试拉距离。未倒角的实体先求交，标记略微抬高以显示。红色是人为试移后的交集，不代表木头真的穿过去，也不是应力分布。'],
+['边缘','没上木纹，怎么就有了这道亮边？',[
+['edge0','直角','盯住榫头靠近你的那条斜边。这里的两个平面直接相交。'],
+['edge05','倒角 0.5 mm','灯和材质没动。把边缘磨圆一点，弧面接住了光。这道亮边跟着形状走。']],
+'12 毫米厚的板，倒角宽度从 0 改成 0.5 毫米，5 段。02 工程可切换修改器开关。检验装配回到 01 工程，避免倒角影响交集。'],
+['灯位','同一盏灯，想让观众先看哪条边？',[
+['front','正面','沿相机这一侧照，榫头的斜面和端面亮度接近。'],
+['end','照亮端面','高光落在最宽的那一头。先看见的是榫头的前端。'],
+['wood','照亮斜面','注意左边斜面顶上的亮线。要解释横向为什么卡住，选这张。']],
+'锁定同一帧、材质、曝光、灯距与灯的功率和大小，只移动面积灯在球面上的位置，始终对准接缝。'],
+['反光','木纹相同，灯的倒影有什么变化？',[
+['gloss','粗糙度 0.20','看板面上亮斑的边界。环境和灯的位置在这组内保持不变。'],
+['mid','粗糙度 0.42','反光边界开始变软，木纹仍然可读。'],
+['matte','粗糙度 0.80','反光范围变散。请看板面亮斑，别用整张图的明暗判断材质。']],
+'这一组把面积灯放到能在板上看到反射的位置。先在同一盏灯下比较三个数值，再回到定好的灯位复核。'],
+['金属','这条暗边，来自金属轴的哪里？',[
+['a','画外没有黑板','看圆轴中段的反射。'],
+['c','宽暗带','材质和灯光原样保留，画外放一块黑板。圆柱把它映了进来。'],
+['b','细暗带','移动黑板，留下窄一些的暗带。'],
+['setup','拉远看布置','这是另一台相机拍的全景，展示黑板与金属轴之间的相对位置。']],
+'打开金属工程，分别看第 1、15、48 帧。表面足够光滑时反射更清楚。'],
+['合拢','从没上材质到两块木头合上',[
+['edge0','白模','从干净的白模开始，先看轮廓。'],['edge05','加倒角','只改边缘。'],['wood','加木纹','沿板长生成三维木纹，端面能看见截面。'],['fit','落稳','第 46 帧，板面齐平。沿着一条木纹检查它是否跟着板一起落下。']],
+'打开 02 工程。选材质预览或渲染模式，播放第 1 至 46 帧。纹理采用物体自身的局部坐标，动画只有装配动作。']
+];
+let i=0,j=0;const $=id=>document.getElementById(id), files=['01-修改榫头宽度.blend','02-倒角与木纹.blend','../金属反光实验/black-card.blend'];
+function show(n){const src=data[i][2];j=(n+src.length)%src.length;const [key,name,desc]=src[j];$('note').textContent=name;$('story').textContent=desc;$('shot').src=$('full').href=(i===4?'../金属反光实验/':'')+key+'.png';$('shot').alt=name+' · '+desc;[...$('choices').children].forEach((el,k)=>el.setAttribute('aria-pressed',String(k===j)))}
+function group(n){i=n;const [t,title,imgs,how]=data[n];$('file').href=files[i===0?0:i===4?2:1];$('title').textContent=title;$('how').textContent=how;$('choices').replaceChildren();imgs.forEach((d,k)=>{const e=document.createElement('button');e.textContent=d[1];e.onclick=()=>show(k);$('choices').append(e)});[...$('tabs').children].forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));show(0)}
+data.forEach(([t],k)=>{const e=document.createElement('button');e.innerHTML='<em>0'+(k+1)+'</em>'+t;e.onclick=()=>group(k);$('tabs').append(e)});
+$('stage').onclick=()=>show(j+1);document.onkeydown=e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(j+1)}else if(e.key==='ArrowLeft'){e.preventDefault();show(j-1)}else if(/^[1-6]$/.test(e.key))group(+e.key-1)};group(0);show(1)
+</script></html>

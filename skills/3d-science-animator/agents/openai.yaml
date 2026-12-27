@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D 科普 Skill"
+  short_description: "汤姆CC 制作 · 从口播、配音到 Blender 建模、动画和渲染，制作 3D 科普短片"
+  default_prompt: "用 $3d-science-animator 做一条 3D 科普，已有进度就接着做。确认配音时问我有没有视觉参考，有就只提炼画风，没有只生成一张画风样图，不做分镜。确认画风并保存文字说明，文字获批后不再打开参考图。依次确认白模动作和 Blender 实渲质感，再用 Cycles 中档起测。正式渲染最低 16 采样，不为提速降采样，连放复查局部闪烁后出片。"
